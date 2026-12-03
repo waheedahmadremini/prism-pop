@@ -1,0 +1,930 @@
+/* ============================================================================
+ * Prism Pop: Jungle Saga — Phase 3 Player Profile, Economy, Shop & Inventory UI
+ * Cohesive warm jungle parchment, sunlit emerald & golden mahogany visual craft.
+ * ============================================================================ */
+
+/* ---------- MAP TOPBAR PROFILE PILL & CLICKABLE COIN WALLET ---------- */
+.profile-chip-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 4px;
+  min-height: 44px;
+  max-width: 174px;
+  border-radius: 999px;
+  border: 2px solid #FDE047;
+  background: linear-gradient(180deg, rgba(20, 83, 45, 0.94), rgba(6, 42, 26, 0.96));
+  color: #FFFBEB;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(4, 24, 15, 0.75), 0 6px 14px rgba(0, 0, 0, 0.32);
+  transition: transform 0.14s ease, filter 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.profile-chip-btn:active {
+  transform: translateY(2px) scale(0.97);
+}
+.profile-chip-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  border: 2px solid #FEF08A;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.28);
+}
+.profile-chip-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.12;
+}
+.profile-chip-name {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #FEF9C3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 108px;
+}
+.profile-chip-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #86EFAC;
+  letter-spacing: 0.4px;
+}
+
+.coin-bank-pill.clickable-wallet {
+  cursor: pointer;
+  border: 2px solid #FACC15;
+  font-family: inherit;
+  transition: transform 0.14s ease;
+  min-height: 38px;
+}
+.coin-bank-pill.clickable-wallet:active {
+  transform: scale(0.95);
+}
+
+/* 6-item hub strip (Daily, Missions, Spin, Trophies, Shop, Bag) */
+.map-meta-hub.six-items {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  left: 8px;
+  right: 8px;
+  padding: 0;
+}
+.map-meta-hub.six-items .meta-hub-btn {
+  padding: 5px 2px 4px;
+  min-height: 48px;
+  min-width: 0;
+}
+.map-meta-hub.six-items .meta-hub-icon {
+  font-size: 17px;
+}
+.map-meta-hub.six-items .meta-hub-label {
+  font-size: 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.meta-hub-btn.bag-btn {
+  background: linear-gradient(180deg, #0EA5E9, #0369A1);
+  border-color: #BAE6FD;
+}
+
+/* ---------- COIN EARNING TOAST NOTIFICATION ---------- */
+#coin-earn-toast {
+  position: fixed;
+  top: calc(var(--safe-top) + 64px);
+  right: calc(var(--safe-right) + 12px);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FEF08A, #F59E0B);
+  border: 2.5px solid #FFFBEB;
+  color: #451A03;
+  font-weight: 900;
+  font-size: 13.5px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#coin-earn-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.coin-toast-src {
+  font-size: 11px;
+  font-weight: 800;
+  color: #78350F;
+  background: rgba(255, 251, 235, 0.65);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ---------- UNIFIED CATEGORY TABS (PROFILE / SHOP / INVENTORY) ---------- */
+.p3-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 8px;
+  flex-shrink: 0;
+}
+.p3-tabs.four-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.p3-tab-btn {
+  min-height: 42px;
+  min-width: 0;
+  padding: 6px 4px;
+  border-radius: 12px;
+  border: 2px solid #D97706;
+  background: rgba(254, 243, 199, 0.88);
+  color: #78350F;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+.p3-tab-btn.active {
+  background: linear-gradient(180deg, #16A34A, #15803D);
+  border-color: #86EFAC;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #14532D;
+}
+.p3-tab-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- PLAYER PROFILE & STATISTICS MODAL ---------- */
+.profile-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FEF9C3, #FDE68A);
+  border: 2px solid #F59E0B;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.profile-hero-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.profile-hero-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  border: 3px solid #FEF08A;
+  box-shadow: 0 4px 12px rgba(120, 53, 15, 0.28);
+  cursor: pointer;
+}
+.profile-avatar-edit-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #FFFBEB;
+  background: #16A34A;
+  color: #FFFFFF;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.profile-hero-info {
+  flex: 1;
+  min-width: 0;
+}
+.profile-id-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #14532D;
+  background: rgba(134, 239, 172, 0.65);
+  border: 1px solid #22C55E;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+  letter-spacing: 0.4px;
+}
+.profile-nick-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.profile-nick-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 2px solid #B45309;
+  background: #FFFBEB;
+  color: #451A03;
+  font-size: 13.5px;
+  font-weight: 800;
+  outline: none;
+}
+.profile-nick-input:focus {
+  border-color: #16A34A;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+}
+.profile-nick-save-btn {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid #86EFAC;
+  background: linear-gradient(180deg, #22C55E, #15803D);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 #14532D;
+  flex-shrink: 0;
+}
+.profile-nick-feedback {
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 4px;
+  min-height: 15px;
+  color: #15803D;
+}
+.profile-nick-feedback.err {
+  color: #DC2626;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  text-align: left;
+}
+.stat-tile {
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: rgba(255, 251, 235, 0.92);
+  border: 1.5px solid #F59E0B;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.stat-tile-icon {
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #FEF3C7;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.stat-tile-val {
+  font-size: 15px;
+  font-weight: 900;
+  color: #451A03;
+  line-height: 1.1;
+}
+.stat-tile-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #92400E;
+}
+
+/* ---------- 14-AVATAR GALLERY GRID (PROFILE & SHOP) ---------- */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.avatar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 8px;
+  border-radius: 15px;
+  background: rgba(255, 251, 235, 0.95);
+  border: 2px solid #F59E0B;
+  text-align: center;
+  position: relative;
+}
+.avatar-card.equipped {
+  border-color: #16A34A;
+  background: linear-gradient(180deg, #F0FDF4, #DCFCE7);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+}
+.avatar-card.locked {
+  background: rgba(254, 243, 199, 0.68);
+}
+.avatar-orb {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  border: 3px solid #FEF08A;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+.avatar-card.locked .avatar-orb {
+  filter: saturate(0.55) brightness(0.92);
+}
+.avatar-lock-tag {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  font-size: 12px;
+  background: #451A03;
+  color: #FEF08A;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #FEF08A;
+}
+.avatar-name {
+  font-size: 12px;
+  font-weight: 900;
+  color: #451A03;
+}
+.avatar-desc {
+  font-size: 10px;
+  font-weight: 700;
+  color: #78350F;
+  line-height: 1.25;
+  min-height: 25px;
+}
+
+/* ---------- UPGRADED MULTI-CATEGORY SHOP CARDS ---------- */
+.shop-feedback-bar {
+  display: none;
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  flex-shrink: 0;
+}
+.shop-feedback-bar.visible {
+  display: block;
+}
+.shop-feedback-bar.is-error {
+  background: #FEE2E2;
+  border: 1.5px solid #EF4444;
+  color: #991B1B;
+}
+.shop-feedback-bar.is-success {
+  background: #DCFCE7;
+  border: 1.5px solid #22C55E;
+  color: #14532D;
+}
+
+.shop-sub-pills {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+.shop-sub-pill {
+  padding: 6px 11px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid #D97706;
+  background: #FEF3C7;
+  color: #78350F;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.shop-sub-pill.active {
+  background: #B45309;
+  color: #FFFBEB;
+  border-color: #FEF08A;
+}
+
+.p3-item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.p3-item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 10px 8px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #FFFBEB, #FEF3C7);
+  border: 2px solid #F59E0B;
+  text-align: center;
+  position: relative;
+}
+.p3-item-card.wide-span {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  text-align: left;
+  padding: 10px 12px;
+  gap: 10px;
+  background: linear-gradient(135deg, #FEF9C3, #FDE68A);
+}
+.p3-item-card.equipped {
+  border-color: #16A34A;
+  background: linear-gradient(180deg, #F0FDF4, #DCFCE7);
+}
+.p3-item-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #78350F;
+  color: #FEF08A;
+  text-transform: uppercase;
+}
+.p3-item-badge.owned {
+  background: #15803D;
+  color: #FFFFFF;
+}
+.p3-item-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.p3-skin-canvas {
+  width: 96px;
+  height: 42px;
+  display: block;
+}
+.p3-swatch-orb {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  border: 2.5px solid #FFFBEB;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+.p3-item-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #451A03;
+  line-height: 1.2;
+}
+.p3-item-desc {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #78350F;
+  line-height: 1.25;
+}
+.p3-item-qty {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #15803D;
+  background: rgba(187, 247, 208, 0.65);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.p3-action-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  border: 2px solid #FDE047;
+  background: linear-gradient(180deg, #F59E0B, #D97706);
+  color: #FFFBEB;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 #92400E;
+  transition: transform 0.1s ease;
+}
+.p3-action-btn:active {
+  transform: translateY(2px);
+}
+.p3-action-btn.cant-afford {
+  background: linear-gradient(180deg, #94A3B8, #64748B);
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 0 #475569;
+  opacity: 0.88;
+}
+.p3-action-btn.equip-btn {
+  background: linear-gradient(180deg, #22C55E, #16A34A);
+  border-color: #86EFAC;
+  box-shadow: 0 3px 0 #14532D;
+}
+.p3-action-btn.equipped-btn {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #14532D;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ---------- PURCHASE CONFIRMATION DIALOG ---------- */
+.confirm-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FEF9C3, #FDE68A);
+  border: 2px solid #F59E0B;
+  margin: 8px 0 10px;
+}
+.confirm-balance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.confirm-bal-cell {
+  padding: 7px 5px;
+  border-radius: 11px;
+  background: rgba(255, 251, 235, 0.9);
+  border: 1.5px solid #F59E0B;
+  min-width: 0;
+}
+.confirm-bal-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #92400E;
+}
+.confirm-bal-val {
+  font-size: 13px;
+  font-weight: 900;
+  color: #451A03;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.confirm-bal-val.price { color: #B45309; }
+.confirm-bal-val.after { color: #15803D; }
+
+.confirm-error-msg {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FEE2E2;
+  border: 1.5px solid #EF4444;
+  color: #991B1B;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.confirm-error-msg.hidden {
+  display: none !important;
+}
+
+/* ---------- COIN WALLET & TRANSACTION HISTORY ---------- */
+.wallet-summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.wallet-box {
+  padding: 8px 5px;
+  border-radius: 12px;
+  background: rgba(255, 251, 235, 0.94);
+  border: 1.5px solid #F59E0B;
+  min-width: 0;
+}
+.wallet-box-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #92400E;
+}
+.wallet-box-val {
+  font-size: 14px;
+  font-weight: 900;
+  color: #451A03;
+}
+.wallet-box-val.pos { color: #15803D; }
+.wallet-box-val.neg { color: #B45309; }
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.tx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 251, 235, 0.94);
+  border: 1.5px solid #FDE68A;
+}
+.tx-left {
+  min-width: 0;
+  flex: 1;
+}
+.tx-cat {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #451A03;
+}
+.tx-note {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #78350F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tx-time {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #A16207;
+}
+.tx-amount {
+  font-size: 13.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.tx-amount.earn {
+  background: #DCFCE7;
+  color: #15803D;
+}
+.tx-amount.spend {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+/* ---------- EQUIPPED COSMETIC THEMES ON #app-shell ---------- */
+#app-shell.cosmetic-theme-sunset .map-top-bar,
+#app-shell.cosmetic-theme-sunset .game-top-bar {
+  background: linear-gradient(180deg, rgba(146, 64, 14, 0.94), rgba(69, 26, 3, 0.88)) !important;
+  border-bottom-color: #FDBA74 !important;
+}
+#app-shell.cosmetic-theme-sunset .parchment-card {
+  border-color: #FB923C;
+  box-shadow: 0 22px 50px rgba(124, 45, 18, 0.55);
+}
+
+#app-shell.cosmetic-theme-emerald .map-top-bar,
+#app-shell.cosmetic-theme-emerald .game-top-bar {
+  background: linear-gradient(180deg, rgba(6, 95, 70, 0.95), rgba(4, 47, 46, 0.90)) !important;
+  border-bottom-color: #34D399 !important;
+}
+#app-shell.cosmetic-theme-emerald .parchment-card {
+  border-color: #10B981;
+}
+#app-shell.cosmetic-theme-emerald .profile-chip-btn {
+  border-color: #6EE7B7;
+}
+
+#app-shell.cosmetic-theme-twilight .map-top-bar,
+#app-shell.cosmetic-theme-twilight .game-top-bar {
+  background: linear-gradient(180deg, rgba(49, 46, 129, 0.94), rgba(15, 23, 42, 0.92)) !important;
+  border-bottom-color: #38BDF8 !important;
+}
+#app-shell.cosmetic-theme-twilight .parchment-card {
+  border-color: #6366F1;
+}
+#app-shell.cosmetic-theme-twilight .profile-chip-btn {
+  background: linear-gradient(180deg, rgba(55, 48, 163, 0.95), rgba(30, 27, 75, 0.96));
+  border-color: #7DD3FC;
+}
+
+/* ============================================================================
+ * PHASE 3.1 — MODAL STABILIZATION, STACKING ORDER, ANTI-BLINK & MOBILE POLISH
+ * ============================================================================ */
+
+/* Allow reliable Android WebView text editing in inputs */
+input, textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  touch-action: manipulation;
+}
+
+/* Crisp, safe-area-aware fixed modal overlay with zero backdrop-filter flicker */
+.overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(var(--safe-top) + 12px)
+    calc(var(--safe-right) + 12px)
+    calc(var(--safe-bottom) + 12px)
+    calc(var(--safe-left) + 12px) !important;
+  background: rgba(4, 20, 14, 0.82) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition: opacity 0.16s ease !important;
+}
+
+/* Explicit Z-index hierarchy: Standard Modals (100) < Confirm Dialog (200) < Toasts (300) < Loader (400) */
+#modal-confirm-buy {
+  z-index: 200 !important;
+  background: rgba(2, 12, 8, 0.72) !important;
+}
+#ach-toast,
+#coin-earn-toast {
+  z-index: 300 !important;
+}
+#loading-screen {
+  z-index: 400 !important;
+}
+
+/* Smooth, non-overshooting modal transition — eliminates forward/backward jumping! */
+.parchment-card {
+  position: relative;
+  width: min(100%, 400px);
+  max-height: calc(90dvh - var(--safe-top) - var(--safe-bottom)) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 16px 15px !important;
+  transform: scale(0.96) translateY(8px) !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.overlay.visible .parchment-card {
+  transform: scale(1) translateY(0) !important;
+}
+
+/* Non-clipping top ribbon inside flex modal cards */
+.card-top-ribbon {
+  margin: 0 auto 8px !important;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-title,
+.card-sub,
+.shop-balance-pill,
+.profile-hero-card,
+.ach-tabs,
+.settings-header {
+  flex-shrink: 0;
+}
+
+/* Internal scroll container for compact modals (Confirm, Victory, Fail, Preview, Settings, Chest) */
+.modal-card-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.settings-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  margin-bottom: 12px !important;
+}
+
+/* Always keep close / confirm / cancel actions pinned and visible */
+.modal-actions {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.cta-green:disabled,
+.cta-amber:disabled,
+.cta-wood-outline:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Pause background animations & block background interaction while any modal is open */
+#app-shell.has-open-modal #screen-map,
+#app-shell.has-open-modal #screen-game {
+  pointer-events: none;
+}
+#app-shell.has-open-modal #screen-map *,
+#app-shell.has-open-modal #screen-game * {
+  animation-play-state: paused !important;
+}
+
+/* Comfortable narrow-screen Android responsiveness (320px–375px width) */
+@media (max-width: 375px) {
+  .map-meta-hub.six-items {
+    gap: 4px;
+    left: 6px;
+    right: 6px;
+  }
+  .map-meta-hub.six-items .meta-hub-icon {
+    font-size: 16px;
+  }
+  .map-meta-hub.six-items .meta-hub-label {
+    font-size: 8.5px;
+  }
+  .profile-chip-name {
+    max-width: 82px;
+    font-size: 11px;
+  }
+  .parchment-card,
+  .parchment-card.wide-card {
+    padding: 14px 12px 13px !important;
+    border-radius: 22px;
+  }
+  .p3-tab-btn {
+    font-size: 10.5px;
+    padding: 6px 3px;
+  }
+  .p3-item-grid,
+  .avatar-grid,
+  .stats-grid {
+    gap: 7px;
+  }
+}
+
+/* Compact height screens (small Android devices or soft keyboard open) */
+@media (max-height: 640px) {
+  .overlay {
+    padding:
+      calc(var(--safe-top) + 8px)
+      calc(var(--safe-right) + 8px)
+      calc(var(--safe-bottom) + 8px)
+      calc(var(--safe-left) + 8px) !important;
+  }
+  .parchment-card,
+  .parchment-card.wide-card {
+    max-height: calc(92dvh - var(--safe-top) - var(--safe-bottom)) !important;
+    padding: 12px 13px 12px !important;
+  }
+  .modal-mascot-stage {
+    width: 64px;
+    height: 64px;
+  }
+  .confirm-preview-box {
+    padding: 9px;
+    margin: 6px 0 8px;
+  }
+  .profile-hero-card {
+    padding: 8px;
+  }
+}
+
+/* Respect Android / system prefers-reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

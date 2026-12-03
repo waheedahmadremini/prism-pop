@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Prism Pop</string>
+    <string name="exit_dialog_title">Leave Prism Pop?</string>
+    <string name="exit_dialog_message">Your High Score is saved, and your current board will reset next time you open the game.</string>
+    <string name="exit_dialog_confirm">Exit</string>
+    <string name="exit_dialog_cancel">Keep Playing</string>
+    <string name="webview_description">Prism Pop Bubble Shooter Game</string>
+</resources>

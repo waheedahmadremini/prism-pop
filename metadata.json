@@ -1,0 +1,6 @@
+{
+  "name": "Prism Pop",
+  "description": "Offline portrait Bubble Shooter with exact hexagonal physics, 1-wall bounce aiming, Web Audio synth, haptics, and escalating endless waves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
